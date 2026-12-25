@@ -25,7 +25,13 @@ import io.github.renzooo1.alarm.ui.timeFormat
 import java.time.ZonedDateTime
 
 @Composable
-fun RingScreen(alarm: Alarm, now: ZonedDateTime, onTurnOff: () -> Unit, onSnooze: () -> Unit) {
+fun RingScreen(
+    alarm: Alarm,
+    now: ZonedDateTime,
+    onTurnOff: () -> Unit,
+    onSnooze: () -> Unit,
+    onEmergencyStop: () -> Unit,
+) {
     // From the alarm time, so the picture does not change while it rings
     val daypart = Daypart.at(alarm.time)
     val ink = if (daypart == Daypart.DAY) AlarmColors.Background else AlarmColors.Text
@@ -48,6 +54,7 @@ fun RingScreen(alarm: Alarm, now: ZonedDateTime, onTurnOff: () -> Unit, onSnooze
                     onClick = onSnooze,
                     primary = false,
                 )
+                EmergencyStop(onEmergencyStop, Modifier.padding(top = 12.dp))
             }
         }
     }

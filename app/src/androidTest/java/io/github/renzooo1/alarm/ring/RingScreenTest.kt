@@ -26,6 +26,7 @@ class RingScreenTest {
                     now = ZonedDateTime.of(2026, 12, 25, 7, 0, 0, 0, ZoneId.of("Europe/Amsterdam")),
                     onTurnOff = { pressed += "off" },
                     onSnooze = { pressed += "snooze" },
+                    onEmergencyStop = {},
                 )
             }
         }
