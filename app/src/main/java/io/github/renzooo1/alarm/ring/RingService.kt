@@ -26,7 +26,7 @@ class RingService : Service() {
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
         // Read from the intent, so the right alarm is still known if Android restarts the service
-        _ringing.value = intent?.getStringExtra(EXTRA_ALARM)?.let { Json.decodeFromString<Alarm>(it) }
+        _ringing.value = intent?.getStringExtra(EXTRA_RINGING)?.let { Json.decodeFromString<Ringing>(it) }
         startForeground(NOTIFICATION_ID, notification())
         ringer.start()
         return START_REDELIVER_INTENT
@@ -63,14 +63,14 @@ class RingService : Service() {
     companion object {
         private const val CHANNEL = "ringing"
         private const val NOTIFICATION_ID = 1
-        private const val EXTRA_ALARM = "alarm"
+        private const val EXTRA_RINGING = "ringing"
 
-        private val _ringing = MutableStateFlow<Alarm?>(null)
-        val ringing: StateFlow<Alarm?> = _ringing.asStateFlow()
+        private val _ringing = MutableStateFlow<Ringing?>(null)
+        val ringing: StateFlow<Ringing?> = _ringing.asStateFlow()
 
         fun start(context: Context, alarm: Alarm) {
             val intent = Intent(context, RingService::class.java)
-                .putExtra(EXTRA_ALARM, Json.encodeToString(alarm))
+                .putExtra(EXTRA_RINGING, Json.encodeToString(Ringing(alarm)))
             context.startForegroundService(intent)
         }
 
