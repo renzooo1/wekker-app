@@ -61,4 +61,13 @@ class AlarmsTest {
     fun unknownAlarmDoesNotRing() = runBlocking {
         assertNull(alarms.onRing(99))
     }
+
+    @Test
+    fun restoreOnlySchedulesAlarmsThatAreOn() = runBlocking {
+        val on = alarms.save(Alarm())
+        alarms.save(Alarm(enabled = false))
+        scheduled.clear()
+        alarms.restore()
+        assertEquals(setOf(on.id), scheduled)
+    }
 }
