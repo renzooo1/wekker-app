@@ -1,62 +1,62 @@
-# Wekker-app
+# Alarm app
 
-Een Android-wekker die pas stopt als je een minigame hebt gehaald.
+An Android alarm clock that only stops after you beat a mini game.
 
-> **Status:** het ontwerp is klaar, de app wordt nu gebouwd. Er is nog geen versie om te installeren. De naam is tijdelijk.
+> **Status:** the design is finished and the app is being built. There is no version to install yet. The name is temporary.
 
 <p>
-  <img src="docs/wekker-gaat.png" width="24%" alt="De wekker gaat om 07:00, met de knoppen Uitzetten en Snooze">
-  <img src="docs/skill-check.png" width="24%" alt="De game Skill check: stop de naald in de zone">
-  <img src="docs/mijn-wekkers.png" width="24%" alt="De lijst met wekkers">
-  <img src="docs/wekker-instellen.png" width="24%" alt="Een wekker instellen: tijd, dagen en snoozetijd">
+  <img src="docs/alarm-ringing.png" width="24%" alt="The alarm ringing at 07:00, with the buttons Turn off and Snooze">
+  <img src="docs/skill-check.png" width="24%" alt="The Skill check game: stop the needle in the zone">
+  <img src="docs/my-alarms.png" width="24%" alt="The list of alarms">
+  <img src="docs/edit-alarm.png" width="24%" alt="Editing an alarm: time, days and snooze time">
 </p>
 
-*Schermen uit het ontwerp.*
+*Screens from the design.*
 
-## Waarom
+## Why
 
-Een gewone wekker druk je half slapend uit, en daarna slaap je verder. Bij deze wekker moet je eerst kijken, nadenken en reageren. Dat lukt niet op de automatische piloot.
+You can turn off a normal alarm half asleep, and then you doze off again. This one makes you look, think and react first. You can't do that on autopilot.
 
-De app is voor iedereen die vroeg op moet en moeite heeft met wakker worden. Hij is een wekker, geen behandeling voor slaapproblemen.
+The app is for anyone who has to get up early and finds it hard to wake up. It is an alarm clock, not a treatment for sleep problems.
 
-## Hoe het werkt
+## How it works
 
-1. De wekker gaat en je telefoon trilt.
-2. Je kiest **Uitzetten** of **Snooze**.
-3. Je speelt één willekeurige minigame.
-4. Gehaald? Dan is de wekker uit, of stil voor de snoozetijd die je zelf kiest. Niet gehaald? Dan probeer je het opnieuw.
-5. Een paar minuten later vraagt de app of je nog wakker bent. Antwoord je niet, dan gaat de wekker opnieuw.
+1. The alarm rings and your phone vibrates.
+2. You choose **Turn off** or **Snooze**.
+3. You play one random mini game.
+4. If you win, the alarm turns off, or stays quiet for the snooze time you picked. If you lose, you try again.
+5. A few minutes later the app asks if you are still awake. If you don't answer, the alarm rings again.
 
-Snoozen kan maximaal 2 keer. Loopt er iets vast, dan zet de noodknop de wekker altijd uit: 30 seconden vasthouden.
+You can snooze twice at most. If something gets stuck, the emergency stop always turns the alarm off: hold it for 30 seconds.
 
-## De minigames
+## The mini games
 
-| Skill check | Vliegen | Spot de fout | Volgorde |
+| Skill check | Fly | Spot the mistake | Sequence |
 |:---:|:---:|:---:|:---:|
-| <img src="docs/skill-check.png" width="180" alt="Skill check"> | <img src="docs/vliegen.png" width="180" alt="Vliegen"> | <img src="docs/spot-de-fout.png" width="180" alt="Spot de fout"> | <img src="docs/volgorde.png" width="180" alt="Volgorde"> |
-| Stop de naald 4 keer in de zone | Vlieg door 3 poorten achter elkaar | Tik in 2 zinnen op de typfout | Tik 1-A-2-B tot en met 5-E |
+| <img src="docs/skill-check.png" width="180" alt="Skill check"> | <img src="docs/fly.png" width="180" alt="Fly"> | <img src="docs/spot-the-typo.png" width="180" alt="Spot the mistake"> | <img src="docs/sequence.png" width="180" alt="Sequence"> |
+| Stop the needle in the zone 4 times | Fly through 3 gates in a row | Tap the typo in 2 sentences | Tap 1-A-2-B up to 5-E |
 
-Je krijgt nooit twee keer achter elkaar dezelfde game. Tijdens het spelen wordt de lucht lichter, tot de zon op is.
+You never get the same game twice in a row. The sky gets lighter as you play, until the sun is up.
 
-## Instellingen
+## Settings
 
-<img src="docs/instellingen.png" width="220" align="right" alt="Het scherm Instellingen">
+<img src="docs/settings.png" width="220" align="right" alt="The Settings screen">
 
-- Standaardgeluiden of je eigen muziek
-- Geluid dat rustig opbouwt
-- Trillen aan of uit
-- Games in het Nederlands, Engels of Russisch
-- De vraag of je nog wakker bent, na 3, 5 of 10 minuten
-- Een voorbeeld, zodat je vooraf ziet en hoort hoe de wekker gaat
+- Built-in sounds or your own music
+- Sound that starts soft and gets louder
+- Vibration on or off
+- Games in English, Dutch or Russian
+- A check if you are still awake, after 3, 5 or 10 minutes
+- A preview, so you can see and hear the alarm beforehand
 
-De app werkt straks zonder internet en zonder account.
+The app will work without internet and without an account.
 
 <br clear="right">
 
-## Techniek
+## Tech
 
-Kotlin en Jetpack Compose, voor Android 12 en hoger.
+Kotlin and Jetpack Compose, for Android 12 and higher.
 
-## Planning
+## Roadmap
 
-Alles wat nog gebouwd moet worden, staat in de [issues](../../issues), verdeeld over vijf [mijlpalen](../../milestones).
+Everything that still has to be built is in the [issues](../../issues), split into five [milestones](../../milestones).

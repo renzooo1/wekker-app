@@ -1,14 +1,14 @@
 ## PULL REQUEST
 
 **CLOSES:** #
-<!-- Precies 1 ticket -->
+<!-- Exactly 1 ticket -->
 
 **WHAT WAS CHANGED:**
-<!-- Welke logica is veranderd? Maximaal 4 zinnen. -->
+<!-- Which logic changed? 4 sentences max. -->
 
 ---
 
-**STACK (optioneel, anders weghalen):**
-<!-- Merge van boven naar beneden -->
+**STACK (optional, remove if not used):**
+<!-- Merge from top to bottom -->
 1. #
 2. #
