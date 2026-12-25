@@ -34,4 +34,10 @@
     <string name="missing_notifications">Turn on notifications. Without them you can only turn off a ringing alarm by opening the app.</string>
     <string name="missing_full_screen">Allow full screen notifications, so the alarm shows up on your lock screen.</string>
     <string name="open_settings">Open settings</string>
+    <string name="game_start">Start</string>
+    <string name="game_won">Good morning</string>
+    <string name="game_lost">Not yet</string>
+    <string name="game_lost_hint">The alarm keeps ringing until you win</string>
+    <string name="try_again">Try again</string>
+    <string name="close">Close</string>
 </resources>
