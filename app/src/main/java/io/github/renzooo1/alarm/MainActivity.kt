@@ -8,14 +8,17 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.res.colorResource
+import io.github.renzooo1.alarm.ui.theme.AlarmColors
+import io.github.renzooo1.alarm.ui.theme.AlarmTheme
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
-            Box(Modifier.fillMaxSize().background(colorResource(R.color.background)))
+            AlarmTheme {
+                Box(Modifier.fillMaxSize().background(AlarmColors.Background))
+            }
         }
     }
 }
