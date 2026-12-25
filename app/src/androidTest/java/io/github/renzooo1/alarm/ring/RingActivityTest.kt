@@ -29,7 +29,7 @@ class RingActivityTest {
     fun leavingTheGameKeepsTheAlarmRinging() {
         // Android only allows starting the service while the app is open
         ActivityScenario.launch(MainActivity::class.java).use {
-            RingService.start(context, Alarm(id = 1))
+            RingService.start(context, Ringing(Alarm(id = 1)))
             rule.waitUntil(5_000) { RingService.ringing.value != null }
             ActivityScenario.launch(RingActivity::class.java).use { screen ->
                 rule.onNodeWithText("Turn off", substring = true).performClick()

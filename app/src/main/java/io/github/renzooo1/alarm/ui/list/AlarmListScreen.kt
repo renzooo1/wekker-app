@@ -49,6 +49,7 @@ fun AlarmListScreen(
     onOpen: (Alarm) -> Unit,
     onToggle: (Alarm) -> Unit,
     onAdd: () -> Unit,
+    snoozedUntil: ZonedDateTime? = null,
     missing: MissingPermission? = null,
     onFixPermission: (MissingPermission) -> Unit = {},
 ) {
@@ -62,7 +63,9 @@ fun AlarmListScreen(
             Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
                 Text(stringResource(R.string.my_alarms), style = MaterialTheme.typography.headlineMedium)
                 Text(
-                    next?.let { stringResource(R.string.next_in, durationLabel(Duration.between(now, it))) }
+                    snoozedUntil?.takeIf { it.isAfter(now) }?.let {
+                        stringResource(R.string.snoozed_until, it.format(timeFormat))
+                    } ?: next?.let { stringResource(R.string.next_in, durationLabel(Duration.between(now, it))) }
                         ?: stringResource(R.string.no_alarm_on),
                     style = MaterialTheme.typography.bodyLarge,
                 )

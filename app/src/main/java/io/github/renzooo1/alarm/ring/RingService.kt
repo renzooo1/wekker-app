@@ -9,7 +9,6 @@ import android.content.Context
 import android.content.Intent
 import android.os.IBinder
 import io.github.renzooo1.alarm.R
-import io.github.renzooo1.alarm.data.Alarm
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -68,9 +67,9 @@ class RingService : Service() {
         private val _ringing = MutableStateFlow<Ringing?>(null)
         val ringing: StateFlow<Ringing?> = _ringing.asStateFlow()
 
-        fun start(context: Context, alarm: Alarm) {
+        fun start(context: Context, ringing: Ringing) {
             val intent = Intent(context, RingService::class.java)
-                .putExtra(EXTRA_RINGING, Json.encodeToString(Ringing(alarm)))
+                .putExtra(EXTRA_RINGING, Json.encodeToString(ringing))
             context.startForegroundService(intent)
         }
 

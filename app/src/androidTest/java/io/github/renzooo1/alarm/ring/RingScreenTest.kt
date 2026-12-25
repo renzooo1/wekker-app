@@ -23,6 +23,7 @@ class RingScreenTest {
             AlarmTheme {
                 RingScreen(
                     alarm = Alarm(id = 1, snoozeMinutes = 1),
+                    canSnooze = true,
                     now = ZonedDateTime.of(2026, 12, 25, 7, 0, 0, 0, ZoneId.of("Europe/Amsterdam")),
                     onTurnOff = { pressed += "off" },
                     onSnooze = { pressed += "snooze" },

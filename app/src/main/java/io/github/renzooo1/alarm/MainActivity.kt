@@ -64,6 +64,8 @@ private fun AppScreens(alarms: Alarms) {
     // null while loading, so the empty text does not flash for people who do have alarms
     val list by alarms.all.collectAsState(initial = null)
 
+    val snoozedUntil by alarms.snoozedUntil.collectAsState(initial = null)
+
     val context = LocalContext.current
     var missing by remember { mutableStateOf(MissingPermission.first(context)) }
     // The user can change permissions in Android's settings and then come back
@@ -112,6 +114,7 @@ private fun AppScreens(alarms: Alarms) {
             onOpen = ::edit,
             onToggle = { scope.launch { alarms.save(it.copy(enabled = !it.enabled)) } },
             onAdd = { edit(Alarm()) },
+            snoozedUntil = snoozedUntil?.atZone(now.zone),
             missing = missing,
             onFixPermission = { context.startActivity(it.settings(context)) },
         )

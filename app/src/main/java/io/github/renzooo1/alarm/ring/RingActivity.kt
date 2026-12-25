@@ -12,12 +12,24 @@ import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import io.github.renzooo1.alarm.AlarmApp
 import io.github.renzooo1.alarm.game.skillcheck.SkillCheck
+import io.github.renzooo1.alarm.schedule.Alarms
 import io.github.renzooo1.alarm.ui.rememberNow
 import io.github.renzooo1.alarm.ui.theme.AlarmTheme
+import kotlinx.coroutines.launch
 import kotlinx.serialization.json.Json
 
 class RingActivity : ComponentActivity() {
+    // Save first, then stop: if the app dies in between, it rings again instead of never
+    private fun stopAfter(change: suspend Alarms.() -> Unit) {
+        val app = application as AlarmApp
+        app.scope.launch {
+            app.alarms.change()
+            RingService.stop(app)
+        }
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setShowWhenLocked(true)
@@ -44,12 +56,12 @@ class RingActivity : ComponentActivity() {
                     // A new ring starts at the choice again, not in an old game
                     key(current.startedAt) {
                         RingFlow(
-                            alarm = current.alarm,
+                            ringing = current,
                             now = now,
                             game = SkillCheck,
-                            onTurnedOff = { won = true; RingService.stop(this) },
-                            onSnooze = { RingService.stop(this) },
-                            onEmergencyStop = { RingService.stop(this) },
+                            onTurnedOff = { won = true; stopAfter { endSnooze(current.alarm.id) } },
+                            onSnoozed = { won = true; stopAfter { snooze(current.alarm) } },
+                            onEmergencyStop = { stopAfter { endSnooze(current.alarm.id) } },
                             onClose = ::finishAndRemoveTask,
                         )
                     }
