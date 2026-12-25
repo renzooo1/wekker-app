@@ -44,4 +44,14 @@ class RingTest {
         assertTrue("keeps ringing", waitFor(5) { !alarmSound && RingService.ringing.value == null })
         runBlocking { app.alarms.delete(alarm.id) }
     }
+
+    @Test
+    fun ringsAgainAfterSnoozing() {
+        val alarm = runBlocking {
+            app.alarms.save(Alarm(days = emptySet(), snoozeMinutes = 1)).also { app.alarms.snooze(it) }
+        }
+        assertTrue("does not ring", waitFor(75) { RingService.ringing.value?.alarm?.id == alarm.id })
+        assertTrue("wrong count", RingService.ringing.value?.snoozes == 1)
+        runBlocking { app.alarms.delete(alarm.id) }
+    }
 }

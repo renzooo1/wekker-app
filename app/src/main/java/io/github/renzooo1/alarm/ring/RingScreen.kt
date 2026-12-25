@@ -27,6 +27,7 @@ import java.time.ZonedDateTime
 @Composable
 fun RingScreen(
     alarm: Alarm,
+    canSnooze: Boolean,
     now: ZonedDateTime,
     onTurnOff: () -> Unit,
     onSnooze: () -> Unit,
@@ -48,7 +49,7 @@ fun RingScreen(
             }
             Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 LargeButton(stringResource(R.string.turn_off), onTurnOff, note = stringResource(R.string.after_one_game))
-                LargeButton(
+                if (canSnooze) LargeButton(
                     text = stringResource(R.string.snooze),
                     note = pluralStringResource(R.plurals.snooze_note, alarm.snoozeMinutes, alarm.snoozeMinutes),
                     onClick = onSnooze,

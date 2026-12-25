@@ -17,7 +17,11 @@ import kotlinx.serialization.SerializationException
 import kotlinx.serialization.json.Json
 
 @Serializable
-data class SavedAlarms(val lastId: Int = 0, val alarms: List<Alarm> = emptyList())
+data class SavedAlarms(
+    val lastId: Int = 0,
+    val alarms: List<Alarm> = emptyList(),
+    val snoozes: Map<Int, Snooze> = emptyMap(),
+)
 
 object SavedAlarmsSerializer : Serializer<SavedAlarms> {
     private val json = Json { ignoreUnknownKeys = true }
@@ -41,6 +45,8 @@ class AlarmStore(private val data: DataStore<SavedAlarms>) {
         saved.alarms.sortedWith(compareBy({ it.time }, { it.id }))
     }
 
+    val snoozes: Flow<Map<Int, Snooze>> = data.data.map { it.snoozes }
+
     suspend fun find(id: Int): Alarm? = data.data.first().alarms.find { it.id == id }
 
     suspend fun save(alarm: Alarm): Alarm {
@@ -49,7 +55,7 @@ class AlarmStore(private val data: DataStore<SavedAlarms>) {
             if (alarm.id == Alarm.NEW) {
                 // Never reuse an id: it also identifies the alarm in Android's schedule
                 result = alarm.copy(id = saved.lastId + 1)
-                SavedAlarms(result.id, saved.alarms + result)
+                saved.copy(lastId = result.id, alarms = saved.alarms + result)
             } else {
                 saved.copy(alarms = saved.alarms.map { if (it.id == alarm.id) alarm else it })
             }
@@ -59,6 +65,12 @@ class AlarmStore(private val data: DataStore<SavedAlarms>) {
 
     suspend fun delete(id: Int) {
         data.updateData { saved -> saved.copy(alarms = saved.alarms.filter { it.id != id }) }
+    }
+
+    suspend fun setSnooze(id: Int, snooze: Snooze?) {
+        data.updateData { saved ->
+            saved.copy(snoozes = if (snooze == null) saved.snoozes - id else saved.snoozes + (id to snooze))
+        }
     }
 
     companion object {

@@ -5,8 +5,8 @@
     <string name="turn_off">Turn off</string>
     <string name="snooze">Snooze</string>
     <plurals name="snooze_note">
-        <item quantity="one">%d minute of quiet</item>
-        <item quantity="other">%d minutes of quiet</item>
+        <item quantity="one">%d minute of quiet, after 1 game</item>
+        <item quantity="other">%d minutes of quiet, after 1 game</item>
     </plurals>
     <string name="emergency_stop">Emergency stop</string>
     <string name="keep_holding">Keep holding</string>
@@ -50,4 +50,6 @@
     <string name="skill_check_count">of %d hits</string>
     <string name="after_one_game">After 1 game</string>
     <string name="alarm_is_off">The alarm is off</string>
+    <string name="quiet_until">Quiet until %s</string>
+    <string name="snoozed_until">Snoozed until %s</string>
 </resources>
