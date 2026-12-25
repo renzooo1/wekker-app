@@ -1,5 +1,7 @@
 package io.github.renzooo1.alarm
 
+import android.Manifest
+import android.os.Build
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.hasContentDescription
@@ -22,7 +24,15 @@ import org.junit.Rule
 import org.junit.Test
 
 class EditAlarmTest {
-    private val app = InstrumentationRegistry.getInstrumentation().targetContext.applicationContext as AlarmApp
+    private val instrumentation = InstrumentationRegistry.getInstrumentation()
+    private val app = instrumentation.targetContext.applicationContext as AlarmApp
+
+    init {
+        // Otherwise Android's permission question covers the app after saving
+        if (Build.VERSION.SDK_INT >= 33) {
+            instrumentation.uiAutomation.grantRuntimePermission(app.packageName, Manifest.permission.POST_NOTIFICATIONS)
+        }
+    }
 
     @get:Rule
     val rule = createAndroidComposeRule<MainActivity>()
