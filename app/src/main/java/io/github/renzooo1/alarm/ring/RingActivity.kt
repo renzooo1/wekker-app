@@ -63,6 +63,7 @@ class RingActivity : ComponentActivity() {
                             onSnoozed = { won = true; stopAfter { snooze(current.alarm) } },
                             onEmergencyStop = { stopAfter { endSnooze(current.alarm.id) } },
                             onClose = ::finishAndRemoveTask,
+                            onGameTap = RingService::onGameTap,
                         )
                     }
                 }

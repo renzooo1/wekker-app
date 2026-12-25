@@ -27,6 +27,7 @@ class GameHostTest {
     val rule = createComposeRule()
 
     private val events = mutableListOf<String>()
+    private var taps = 0
 
     @Test
     fun losingGivesANewTryAndWinningIsReportedOnce() {
@@ -39,12 +40,14 @@ class GameHostTest {
                     onWon = { events += "won" },
                     onClose = { events += "close" },
                     onEmergencyStop = {},
+                    onTap = { taps++ },
                 )
             }
         }
         rule.onNodeWithText("First try").assertIsDisplayed()
         rule.onNodeWithText("Lose").performClick()
         rule.onNodeWithText("Not yet").assertIsDisplayed()
+        assertEquals(1, taps)
         rule.onNodeWithText("Emergency stop").assertIsDisplayed()
         rule.onNodeWithText("Try again").performClick()
         rule.onNodeWithText("Second try").assertIsDisplayed()
