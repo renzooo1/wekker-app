@@ -3,6 +3,7 @@ package io.github.renzooo1.alarm.ring
 import android.app.Notification
 import android.app.NotificationChannel
 import android.app.NotificationManager
+import android.app.PendingIntent
 import android.app.Service
 import android.content.Context
 import android.content.Intent
@@ -12,6 +13,7 @@ import io.github.renzooo1.alarm.data.Alarm
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.serialization.json.Json
 
 // A foreground service, because Android can kill anything else while it rings
 class RingService : Service() {
@@ -23,6 +25,8 @@ class RingService : Service() {
     }
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
+        // Read from the intent, so the right alarm is still known if Android restarts the service
+        _ringing.value = intent?.getStringExtra(EXTRA_ALARM)?.let { Json.decodeFromString<Alarm>(it) }
         startForeground(NOTIFICATION_ID, notification())
         ringer.start()
         return START_REDELIVER_INTENT
@@ -41,25 +45,33 @@ class RingService : Service() {
         // The service plays the sound itself; two sounds at once would clash
         channel.setSound(null, null)
         getSystemService(NotificationManager::class.java).createNotificationChannel(channel)
+        val screen = PendingIntent.getActivity(
+            this, 0, Intent(this, RingActivity::class.java), PendingIntent.FLAG_IMMUTABLE,
+        )
         return Notification.Builder(this, CHANNEL)
             .setSmallIcon(R.drawable.ic_alarm)
             .setContentTitle(getString(R.string.ringing_title))
             .setCategory(Notification.CATEGORY_ALARM)
             .setVisibility(Notification.VISIBILITY_PUBLIC)
             .setOngoing(true)
+            .setContentIntent(screen)
+            // Opens over the lock screen; when the phone is in use Android shows the notification
+            .setFullScreenIntent(screen, true)
             .build()
     }
 
     companion object {
         private const val CHANNEL = "ringing"
         private const val NOTIFICATION_ID = 1
+        private const val EXTRA_ALARM = "alarm"
 
         private val _ringing = MutableStateFlow<Alarm?>(null)
         val ringing: StateFlow<Alarm?> = _ringing.asStateFlow()
 
         fun start(context: Context, alarm: Alarm) {
-            _ringing.value = alarm
-            context.startForegroundService(Intent(context, RingService::class.java))
+            val intent = Intent(context, RingService::class.java)
+                .putExtra(EXTRA_ALARM, Json.encodeToString(alarm))
+            context.startForegroundService(intent)
         }
 
         fun stop(context: Context) {
