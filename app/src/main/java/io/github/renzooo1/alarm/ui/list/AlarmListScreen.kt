@@ -28,6 +28,8 @@ import androidx.compose.ui.unit.dp
 import io.github.renzooo1.alarm.R
 import io.github.renzooo1.alarm.data.Alarm
 import io.github.renzooo1.alarm.data.nextRing
+import io.github.renzooo1.alarm.permissions.MissingPermission
+import io.github.renzooo1.alarm.permissions.PermissionWarning
 import io.github.renzooo1.alarm.ui.components.AlarmSwitch
 import io.github.renzooo1.alarm.ui.components.LargeButton
 import io.github.renzooo1.alarm.ui.daysLabel
@@ -47,6 +49,8 @@ fun AlarmListScreen(
     onOpen: (Alarm) -> Unit,
     onToggle: (Alarm) -> Unit,
     onAdd: () -> Unit,
+    missing: MissingPermission? = null,
+    onFixPermission: (MissingPermission) -> Unit = {},
 ) {
     val next = alarms.filter { it.enabled }.minOfOrNull { it.nextRing(now) }
     Box(Modifier.fillMaxSize()) {
@@ -64,6 +68,9 @@ fun AlarmListScreen(
                 )
             }
             LazyColumn(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(14.dp)) {
+                if (missing != null && alarms.isNotEmpty()) {
+                    item { PermissionWarning(missing) { onFixPermission(missing) } }
+                }
                 if (alarms.isEmpty()) item { EmptyCard() }
                 items(alarms, key = { it.id }) { alarm ->
                     AlarmCard(alarm, onOpen = { onOpen(alarm) }, onToggle = { onToggle(alarm) })
