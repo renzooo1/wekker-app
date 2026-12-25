@@ -37,7 +37,7 @@ class RingTest {
         val alarm = runBlocking {
             app.alarms.save(Alarm(hour = time.hour, minute = time.minute, days = emptySet()))
         }
-        assertTrue("does not ring", waitFor(75) { RingService.ringing.value?.id == alarm.id })
+        assertTrue("does not ring", waitFor(75) { RingService.ringing.value?.alarm?.id == alarm.id })
         assertTrue("no sound", waitFor(5) { alarmSound })
         assertTrue("too early", LocalTime.now() >= alarm.time)
         RingService.stop(app)

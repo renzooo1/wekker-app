@@ -33,7 +33,7 @@ class RingScreenTest {
         rule.onNodeWithText("Friday, December 25").assertIsDisplayed()
         rule.onNodeWithText("07:00").assertIsDisplayed()
         rule.onNodeWithText("1 minute of quiet", substring = true).performClick()
-        rule.onNodeWithText("Turn off").performClick()
+        rule.onNodeWithText("Turn off", substring = true).performClick()
         assertEquals(listOf("snooze", "off"), pressed)
     }
 }
