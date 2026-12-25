@@ -47,7 +47,7 @@ fun RingScreen(
                 Text(now.format(timeFormat), style = MaterialTheme.typography.displayLarge, color = ink, maxLines = 1)
             }
             Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                LargeButton(stringResource(R.string.turn_off), onTurnOff)
+                LargeButton(stringResource(R.string.turn_off), onTurnOff, note = stringResource(R.string.after_one_game))
                 LargeButton(
                     text = stringResource(R.string.snooze),
                     note = pluralStringResource(R.plurals.snooze_note, alarm.snoozeMinutes, alarm.snoozeMinutes),

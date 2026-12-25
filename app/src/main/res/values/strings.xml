@@ -48,4 +48,6 @@
     <string name="skill_check_hit">Hit, it now turns the other way</string>
     <string name="skill_check_missed">You can\'t miss again</string>
     <string name="skill_check_count">of %d hits</string>
+    <string name="after_one_game">After 1 game</string>
+    <string name="alarm_is_off">The alarm is off</string>
 </resources>
