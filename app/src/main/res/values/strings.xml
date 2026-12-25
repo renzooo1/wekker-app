@@ -1,3 +1,5 @@
 <resources>
     <string name="app_name">Alarm app</string>
+    <string name="ringing_channel">Ringing alarm</string>
+    <string name="ringing_title">Your alarm is ringing</string>
 </resources>
