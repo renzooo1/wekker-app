@@ -12,4 +12,12 @@
     <string name="keep_holding">Keep holding</string>
     <string name="hold_for">hold for %d s</string>
     <string name="seconds_left">%d s left</string>
+    <string name="my_alarms">My alarms</string>
+    <string name="next_in">Next one in %s</string>
+    <string name="no_alarm_on">No alarm is on</string>
+    <string name="no_alarms">You have no alarms yet. Add one to get up on time.</string>
+    <string name="add_alarm">Add alarm</string>
+    <string name="edit_alarm">Edit alarm</string>
+    <string name="alarm_at">Alarm at %s</string>
+    <string name="snooze_for">Snooze %s</string>
 </resources>
