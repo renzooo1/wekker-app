@@ -30,13 +30,27 @@ class Ringer(private val context: Context) {
             prepare()
             start()
         }
-        @Suppress("DEPRECATION") // Its replacement does not exist on Android 12
-        vibrator.vibrate(VibrationEffect.createWaveform(longArrayOf(0, 600, 900), 0), attributes)
+        vibrate()
     }
+
+    fun setSoft(soft: Boolean) {
+        val volume = if (soft) SOFT_VOLUME else 1f
+        player?.setVolume(volume, volume) ?: return
+        // A shaking phone makes a game of timing unfair
+        if (soft) vibrator.cancel() else vibrate()
+    }
+
+    @Suppress("DEPRECATION") // Its replacement does not exist on Android 12
+    private fun vibrate() =
+        vibrator.vibrate(VibrationEffect.createWaveform(longArrayOf(0, 600, 900), 0), attributes)
 
     fun stop() {
         player?.release()
         player = null
         vibrator.cancel()
+    }
+
+    private companion object {
+        const val SOFT_VOLUME = 0.2f
     }
 }

@@ -9,18 +9,24 @@ import android.content.Context
 import android.content.Intent
 import android.os.IBinder
 import io.github.renzooo1.alarm.R
+import kotlinx.coroutines.MainScope
+import kotlinx.coroutines.cancel
+import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.launch
 import kotlinx.serialization.json.Json
 
 // A foreground service, because Android can kill anything else while it rings
 class RingService : Service() {
     private lateinit var ringer: Ringer
+    private val scope = MainScope()
 
     override fun onCreate() {
         super.onCreate()
         ringer = Ringer(this)
+        scope.launch { softenOnTap(taps, ringer::setSoft) }
     }
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
@@ -32,6 +38,7 @@ class RingService : Service() {
     }
 
     override fun onDestroy() {
+        scope.cancel()
         ringer.stop()
         _ringing.value = null
         super.onDestroy()
@@ -66,6 +73,12 @@ class RingService : Service() {
 
         private val _ringing = MutableStateFlow<Ringing?>(null)
         val ringing: StateFlow<Ringing?> = _ringing.asStateFlow()
+
+        private val taps = MutableSharedFlow<Unit>(extraBufferCapacity = 1)
+
+        fun onGameTap() {
+            taps.tryEmit(Unit)
+        }
 
         fun start(context: Context, ringing: Ringing) {
             val intent = Intent(context, RingService::class.java)

@@ -25,6 +25,7 @@ fun RingFlow(
     onSnoozed: () -> Unit,
     onEmergencyStop: () -> Unit,
     onClose: () -> Unit,
+    onGameTap: () -> Unit = {},
 ) {
     var goal by rememberSaveable { mutableStateOf<Goal?>(null) }
     var quietUntil by rememberSaveable { mutableStateOf("") }
@@ -50,6 +51,7 @@ fun RingFlow(
                 }
             },
             onClose = onClose,
+            onTap = onGameTap,
             onEmergencyStop = onEmergencyStop,
         )
     } else {
