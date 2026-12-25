@@ -40,4 +40,12 @@
     <string name="game_lost_hint">The alarm keeps ringing until you win</string>
     <string name="try_again">Try again</string>
     <string name="close">Close</string>
+    <string name="skill_check_title">Stop the needle in the zone</string>
+    <string name="skill_check_hint">Tap %d times at the right moment</string>
+    <string name="skill_check_playing">The zone keeps shrinking</string>
+    <string name="skill_check_stop">Stop</string>
+    <string name="skill_check_rule">You can miss 1 time</string>
+    <string name="skill_check_hit">Hit, it now turns the other way</string>
+    <string name="skill_check_missed">You can\'t miss again</string>
+    <string name="skill_check_count">of %d hits</string>
 </resources>
