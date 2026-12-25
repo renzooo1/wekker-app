@@ -30,6 +30,7 @@ class RingActivity : ComponentActivity() {
                         now = now,
                         onTurnOff = { RingService.stop(this) },
                         onSnooze = { RingService.stop(this) },
+                        onEmergencyStop = { RingService.stop(this) },
                     )
                 }
             }

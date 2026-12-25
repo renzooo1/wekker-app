@@ -8,4 +8,8 @@
         <item quantity="one">%d minute of quiet</item>
         <item quantity="other">%d minutes of quiet</item>
     </plurals>
+    <string name="emergency_stop">Emergency stop</string>
+    <string name="keep_holding">Keep holding</string>
+    <string name="hold_for">hold for %d s</string>
+    <string name="seconds_left">%d s left</string>
 </resources>
