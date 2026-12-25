@@ -1,6 +1,6 @@
 ## PULL REQUEST
 
-**CLOSES:** #
+CLOSES: #
 <!-- Exactly 1 ticket -->
 
 **WHAT WAS CHANGED:**
